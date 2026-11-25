@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { MetaGlassesPortalHero } from '../components/MetaGlassesPortalHero';
 
-describe('MetaGlassesPortalHero', () => {
+describe('MetaGlassesPortalHero (Acoustic Vault Iris)', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     window.scrollTo = vi.fn();
@@ -18,27 +18,28 @@ describe('MetaGlassesPortalHero', () => {
     }));
   });
 
-  it('renders floating Ray-Ban smart glasses image, headline, and removes old Fig. 0 prompt copy', () => {
+  it('renders interactive 3D Acoustic Vault Iris, headline, and removes smart glasses image', () => {
     const onGetStarted = vi.fn();
     const onSignIn = vi.fn();
     render(<MetaGlassesPortalHero onGetStarted={onGetStarted} onSignIn={onSignIn} />);
 
-    const img = screen.getByAltText(/Ray-Ban Meta smart glasses secured by Sentinel/i) as HTMLImageElement;
-    expect(img).toBeInTheDocument();
-    expect(img.getAttribute('src')).toBe('/assets/aistudio/glasses_rayban_cutout.png');
+    expect(screen.getByTestId('acoustic-vault-iris')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Interactive biometric voiceprint iris/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByAltText(/Ray-Ban Meta smart glasses secured by Sentinel/i)
+    ).not.toBeInTheDocument();
     expect(screen.getByTestId('dimension-warp-tunnel')).toBeInTheDocument();
-    expect(screen.queryByText(/Scroll to enter lens dimension/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Scroll to enter the optical dimension/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Fig\. 0 —/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getAllByRole('button', { name: /Get started/i })[0]);
     expect(onGetStarted).toHaveBeenCalledTimes(1);
   });
 
-  it('transitions into the live Sentinel interface and evaluates live voice commands', () => {
+  it('transitions into the live Sentinel workspace when entering the acoustic vault and evaluates commands', () => {
     render(<MetaGlassesPortalHero onGetStarted={vi.fn()} onSignIn={vi.fn()} />);
 
-    const enterBtn = screen.getByRole('button', { name: /Enter lens interface/i });
+    const enterBtn = screen.getByRole('button', { name: /Enter acoustic vault/i });
     fireEvent.click(enterBtn);
 
     expect(screen.getByTestId('lens-interface-view')).toBeInTheDocument();
@@ -51,7 +52,7 @@ describe('MetaGlassesPortalHero', () => {
     expect(screen.getAllByText('Step up').length).toBeGreaterThanOrEqual(1);
   });
 
-  it('renders accessible static fallback with image and interface when prefers-reduced-motion is enabled', () => {
+  it('renders accessible static fallback with iris and workspace when prefers-reduced-motion is enabled', () => {
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
       matches: query.includes('prefers-reduced-motion'),
       media: query,
@@ -67,7 +68,7 @@ describe('MetaGlassesPortalHero', () => {
       <MetaGlassesPortalHero onGetStarted={vi.fn()} onSignIn={vi.fn()} />
     );
     expect(container.querySelector('[data-reduced-motion="true"]')).toBeInTheDocument();
-    expect(screen.getByAltText(/Ray-Ban Meta smart glasses secured by Sentinel/i)).toBeInTheDocument();
+    expect(screen.getByTestId('acoustic-vault-iris')).toBeInTheDocument();
     expect(screen.getByTestId('lens-interface-view')).toBeInTheDocument();
   });
 });

@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { AudioLines, ShieldCheck, UserCheck } from 'lucide-react';
 import { ThingsDragScrollGrid } from './skiper/ThingsDragScrollGrid';
 import { BouncyAccordion, type AccordionItemData } from './skiper/BouncyAccordion';
@@ -87,16 +86,10 @@ export function LandingSections({
   onBecomeActive,
 }: LandingSectionsProps) {
   const prefersReduced = useReducedMotion();
-  const stepsSectionRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: stepsProgress } = useScroll({
-    target: stepsSectionRef,
-    offset: ['start 0.8', 'center 0.4'],
-  });
-  const linePathLength = useTransform(stepsProgress, [0, 1], [0, 1]);
 
   return (
     <>
-      {/* 03 Coverage: Indigo background, Paper text, Blush cards with Ink text */}
+      {/* 03 Coverage: Indigo background, Paper text, Blush cards */}
       <ScrollZoomSection
         id="protects"
         ariaLabel="What Sentinel protects"
@@ -105,7 +98,7 @@ export function LandingSections({
         onBecomeActive={onBecomeActive}
       >
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="mb-6 max-w-3xl">
+          <div className="mb-8 max-w-3xl">
             <p className="font-mono text-base font-semibold uppercase tracking-wider text-[var(--color-blush)]">
               03 Coverage · Scope
             </p>
@@ -121,21 +114,15 @@ export function LandingSections({
             </p>
           </div>
 
-          <ThingsDragScrollGrid
-            itemCount={12}
-            itemGap={16}
-            columns={4}
-            itemWidth={286}
-            itemHeight={190}
-          />
+          <ThingsDragScrollGrid itemCount={12} />
 
-          <p className="mt-4 font-mono text-base text-[var(--color-paper)]/85">
-            Fig. 3 — Policy classification across twelve banking and wearable action categories.
+          <p className="mt-5 font-mono text-base text-[var(--color-paper)]/85">
+            Fig. 3 — Interactive matrix of common requests categorized by Sentinel policy.
           </p>
         </div>
       </ScrollZoomSection>
 
-      {/* 04 Methodology: Paper background, Ink text, red step numbers, thin ink rules, layer cards in Indigo, Red, and Ink */}
+      {/* 04 Methodology: Paper background, Ink text, alternating Indigo / Red / Ink cards */}
       <ScrollZoomSection
         id="how-it-works"
         ariaLabel="Three-stage firewall protocol"
@@ -143,7 +130,7 @@ export function LandingSections({
         bandText="var(--color-ink)"
         onBecomeActive={onBecomeActive}
       >
-        <div ref={stepsSectionRef} className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-3xl">
             <p className="font-mono text-base font-semibold uppercase tracking-wider text-[var(--color-indigo)]">
               04 Methodology · Protocol
@@ -160,29 +147,6 @@ export function LandingSections({
             </p>
           </div>
 
-          {!prefersReduced && (
-            <div aria-hidden="true" className="mb-5 hidden md:block">
-              <svg viewBox="0 0 900 18" className="h-4 w-full text-[var(--color-ink)]">
-                <line
-                  x1="24"
-                  y1="9"
-                  x2="876"
-                  y2="9"
-                  stroke="currentColor"
-                  strokeOpacity="0.25"
-                  strokeWidth="1"
-                />
-                <motion.path
-                  d="M24 9 L876 9"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  style={{ pathLength: linePathLength }}
-                />
-              </svg>
-            </div>
-          )}
-
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {STEPS.map((item, idx) => {
               const Icon = item.icon;
@@ -195,7 +159,6 @@ export function LandingSections({
                   transition={{ duration: 0.3, delay: idx * 0.08 }}
                   className="flex flex-col"
                 >
-                  {/* Red step number on Paper header rule above each colored layer card */}
                   <div className="mb-3 flex items-baseline justify-between border-b border-[var(--color-ink)] pb-2">
                     <span className="font-display text-4xl font-black text-[var(--color-signal-red)]">
                       {item.step}
@@ -239,7 +202,7 @@ export function LandingSections({
       {/* 05 Interactive Simulator (Ink band) */}
       <TryItSimulator onBecomeActive={onBecomeActive} />
 
-      {/* 06 Notes & FAQ: Blush background, Ink text, red question numbers, indigo filled chevron buttons */}
+      {/* 06 Notes & FAQ: Blush background, Ink text */}
       <ScrollZoomSection
         id="faq"
         ariaLabel="Frequently asked notes"
@@ -307,8 +270,6 @@ export function LandingSections({
               Sentinel
             </span>
             <span>Adaptive AI Voice Firewall</span>
-            <span aria-hidden="true">·</span>
-            <span>Interaction patterns inspired by Skiper UI</span>
           </div>
 
           <div className="flex items-center gap-4">
